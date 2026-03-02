@@ -32,8 +32,7 @@ func DialServer(wg *sync.WaitGroup) {
 		wg.Done()
 	}()
 
-	fmt.Println("connected to the server", conn.LocalAddr().String())
-	time.Sleep(1 * time.Second)
+	time.Sleep(2 * time.Second)
 }
 
 func TestConnection(t *testing.T) {
@@ -41,7 +40,7 @@ func TestConnection(t *testing.T) {
 	time.Sleep(1 * time.Second)
 
 	tc := TestConfig{
-		clientCount: 3,
+		clientCount: 5,
 		wg:          new(sync.WaitGroup),
 	}
 
@@ -52,6 +51,7 @@ func TestConnection(t *testing.T) {
 	}
 
 	tc.wg.Wait()
+	time.Sleep(1 * time.Second)
 	fmt.Println("existing test")
 
 }
